@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { and, eq, isNull } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { posts, categories, authors, pages } from "@/lib/db/schema";
+import { posts, categories, authors, pages, redirects } from "@/lib/db/schema";
 import { SITE_URL } from "@/lib/site";
 
 // The four pages with their own literal route file — kept live in the
@@ -28,12 +28,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // prior status, so both must be excluded explicitly or a trashed page's
   // now-404ing URL stays listed here, telling Google to crawl a dead link.
   // Categories and authors have no `status` at all, just `deletedAt`.
-  const [publishedPosts, allCategories, allAuthors, publishedPages] = await Promise.all([
+  const [publishedPosts, allCategories, allAuthors, publishedPages, allRedirects] = await Promise.all([
     db.select().from(posts).where(and(eq(posts.status, "published"), isNull(posts.deletedAt))),
     db.select().from(categories).where(isNull(categories.deletedAt)),
     db.select().from(authors).where(isNull(authors.deletedAt)),
     db.select().from(pages).where(and(eq(pages.status, "published"), isNull(pages.deletedAt))),
+    db.select({ fromPath: redirects.fromPath }).from(redirects),
   ]);
+
+  // Paths that 301/308 away should not appear in the sitemap — submitting a
+  // redirecting URL wastes crawl budget and confuses signal consolidation.
+  const redirectedPaths = new Set(allRedirects.map((r) => r.fromPath));
 
   const categorySlugById = new Map(allCategories.map((c) => [c.id, c.slug]));
   const publishedPageBySlug = new Map(publishedPages.map((p) => [p.slug, p]));
@@ -76,7 +81,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Posts list's View icon already enforces (a post's public URL is
   // /category/slug, so one without a category has nowhere to resolve to).
   const postRoutes: MetadataRoute.Sitemap = publishedPosts
-    .filter((p) => p.categoryId && categorySlugById.has(p.categoryId))
+    .filter((p) => {
+      if (!p.categoryId || !categorySlugById.has(p.categoryId)) return false;
+      const path = `/${categorySlugById.get(p.categoryId!)}/${p.slug}`;
+      return !redirectedPaths.has(path);
+    })
     .map((p) => ({
       url: `${SITE_URL}/${categorySlugById.get(p.categoryId!)}/${p.slug}`,
       lastModified: p.updatedAt,
