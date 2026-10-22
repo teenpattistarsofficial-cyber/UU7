@@ -142,6 +142,7 @@ export default async function ArticlePage({
     dateModified: post.updatedAt,
     authorName: author?.displayName,
     authorUrl,
+    publisher: { name: "UU7", url: SITE_URL },
   });
   const personSchema = author
     ? buildPersonSchema({
@@ -199,7 +200,13 @@ export default async function ArticlePage({
               <span aria-hidden>·</span>
             </>
           )}
-          {post.publishedAt && <span>{new Date(post.publishedAt).toLocaleDateString()}</span>}
+          {post.publishedAt && (
+            <span>
+              {post.updatedAt && new Date(post.updatedAt).getTime() - new Date(post.publishedAt).getTime() > 7 * 24 * 60 * 60 * 1000
+                ? <>Updated {new Date(post.updatedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</>
+                : new Date(post.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+            </span>
+          )}
           {post.readingTimeMinutes && (
             <span className="inline-flex items-center gap-1">
               <Clock className="size-3.5" />

@@ -25,6 +25,7 @@ export function buildArticleSchema({
   dateModified,
   authorName,
   authorUrl,
+  publisher,
 }: {
   headline: string;
   description?: string | null;
@@ -34,16 +35,18 @@ export function buildArticleSchema({
   dateModified?: Date | null;
   authorName?: string | null;
   authorUrl?: string | null;
+  publisher?: { name: string; url: string } | null;
 }) {
   return {
     "@type": "Article",
     headline,
     description: description || undefined,
-    mainEntityOfPage: url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
     image: imageUrl || undefined,
     datePublished: datePublished ? datePublished.toISOString() : undefined,
     dateModified: dateModified ? dateModified.toISOString() : undefined,
     author: authorName ? { "@type": "Person", name: authorName, url: authorUrl || undefined } : undefined,
+    publisher: publisher ? { "@type": "Organization", name: publisher.name, url: publisher.url } : undefined,
   };
 }
 
