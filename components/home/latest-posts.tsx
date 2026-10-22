@@ -11,7 +11,7 @@ import { SectionHeading } from "@/components/home/section-heading";
 export function LatestPosts({ posts }: { posts: FeaturedPost[] }) {
   return (
     <section className="mb-20">
-      <SectionHeading eyebrow="Fresh off the press" title="Latest Posts" />
+      <SectionHeading eyebrow="New this week" title="Recently published" />
       {posts.length === 0 ? (
         <p className="text-muted-foreground">No published posts yet — check back soon.</p>
       ) : (

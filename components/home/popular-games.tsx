@@ -24,7 +24,7 @@ export function PopularGames({ games }: { games: FeaturedPost[] }) {
   return (
     <section className="mb-20">
       <div className="rounded-3xl bg-gradient-to-br from-muted/60 to-muted/10 p-6 sm:p-10">
-        <SectionHeading eyebrow="Player favorites" title="Popular Games" className="mb-6 sm:mb-8" />
+        <SectionHeading eyebrow="Widely played in India" title="Games Indian players play most" className="mb-6 sm:mb-8" />
         {/* `flex flex-wrap` with a fixed-ish basis, not `grid` — a grid's
            columns stay reserved (and empty) when there are fewer games than
            columns, which with only a handful of pillars published so far

@@ -15,10 +15,10 @@ export function SiteCta() {
   return (
     <section>
       <div className="overflow-hidden rounded-2xl border border-brand/25 bg-gradient-to-br from-brand/10 via-brand/[0.04] to-transparent p-8 text-center sm:p-12">
-        <h2 className="font-heading text-xl font-bold sm:text-2xl">Ready to put it into practice?</h2>
+        <h2 className="font-heading text-xl font-bold sm:text-2xl">Learned the rules? Now go play.</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-          Take what you&apos;ve learned to UU7GAME — real-money rummy, teen patti, slots, aviator, and live casino
-          tables.
+          UU7GAME is where Indian players put the rules into practice — real-money Rummy, Teen Patti, Slots,
+          Aviator, and live casino tables.
         </p>
         <a
           href="https://uu7stars.com/"

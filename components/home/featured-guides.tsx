@@ -8,9 +8,9 @@ export function FeaturedGuides({ posts }: { posts: FeaturedPost[] }) {
   return (
     <section className="mb-20">
       <SectionHeading
-        eyebrow="Hand-picked"
-        title="Featured Guides"
-        description="Our deepest, most-researched guides — start here if you're new to a game."
+        eyebrow="Start here"
+        title="Guides worth reading before your first hand"
+        description="These break down how each game actually works — the rules, the hands that win, and the moves that cost you money."
       />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {/* No `priority` here — this section renders below the full-viewport

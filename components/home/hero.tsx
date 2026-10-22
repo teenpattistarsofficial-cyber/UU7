@@ -129,7 +129,7 @@ export function Hero() {
             className="hero-anim hero-fade mb-3 text-xs font-medium tracking-[0.25em] text-white/70 uppercase sm:text-sm [@media(max-height:500px)]:mb-1 [@media(max-height:500px)]:text-[10px]"
             style={{ animationDelay: "0.15s" }}
           >
-            India&apos;s Gaming Knowledge Hub
+            Learn before you play
           </p>
 
           {/* The line break is at "gaming" / "guides", not "can" / "trust"
@@ -151,10 +151,10 @@ export function Hero() {
              the search bar and image below the fold on load. */}
           <h1 className="mb-4 text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl [@media(max-height:500px)]:mb-2 [@media(max-height:500px)]:text-2xl">
             <span className="hero-anim hero-reveal block" style={{ animationDelay: "0.3s" }}>
-              Real-money gaming
+              Learn the game
             </span>
             <span className="hero-anim hero-reveal block" style={{ animationDelay: "0.45s" }}>
-              guides you can trust
+              before you play for real
             </span>
           </h1>
 
@@ -162,8 +162,8 @@ export function Hero() {
             className="hero-anim hero-fade mx-auto mb-8 max-w-sm font-serif text-base italic text-white/80 sm:max-w-md md:text-lg [@media(max-height:500px)]:mb-3 [@media(max-height:500px)]:max-w-xs [@media(max-height:500px)]:text-xs"
             style={{ animationDelay: "0.6s" }}
           >
-            Rummy, Teen Patti, Slots, Aviator, and Live Casino — researched rules, honest reviews, and
-            straight answers, not marketing.
+            Most players go in without knowing the rules, the odds, or when to cut their losses. We cover how
+            Rummy, Teen Patti, Aviator, Slots, and casino games actually work — so you&apos;re not learning on the job.
           </p>
         </div>
 
@@ -195,8 +195,8 @@ export function Hero() {
           className="hero-anim hero-fade w-72 shrink-0 font-serif text-2xl text-left italic text-white/80"
           style={{ animationDelay: "0.6s" }}
         >
-          Rummy, Teen Patti, Slots, Aviator, and Live Casino — researched rules, honest reviews, and
-          straight answers, not marketing.
+          Most players go in without knowing the rules, the odds, or when to cut their losses. We cover how
+          Rummy, Teen Patti, Aviator, Slots, and casino games actually work — so you&apos;re not learning on the job.
         </p>
         <svg
           viewBox="0 0 120 80"
@@ -215,7 +215,7 @@ export function Hero() {
           className="hero-anim hero-fade mb-4 text-xs font-medium tracking-[0.25em] text-white/70 uppercase min-[1440px]:text-sm"
           style={{ animationDelay: "0.15s" }}
         >
-          India&apos;s Gaming Knowledge Hub
+          Learn before you play
         </p>
 
         {/* Not an <h1> — the real one is in the xl:hidden mobile/tablet block
@@ -231,10 +231,10 @@ export function Hero() {
            with no heading at all. */}
         <p className="text-5xl font-semibold leading-[0.95] tracking-tight text-white min-[1440px]:text-7xl">
           <span className="hero-anim hero-reveal block" style={{ animationDelay: "0.3s" }}>
-            Real-money gaming guides
+            Learn the game
           </span>
           <span className="hero-anim hero-reveal block" style={{ animationDelay: "0.45s" }}>
-            you can trust
+            before you play for real
           </span>
         </p>
       </div>

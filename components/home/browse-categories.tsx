@@ -22,7 +22,7 @@ type CategoryOverview = { slug: string; label: string; href: string; count: numb
 export function BrowseCategories({ categories }: { categories: CategoryOverview[] }) {
   return (
     <section className="mb-20">
-      <SectionHeading eyebrow="Explore" title="Browse by Category" description="Every guide on the site, organized by what you're trying to do." />
+      <SectionHeading eyebrow="What's in here" title="Find what you're looking for" description="Game rules and strategy, platform reviews, tax and legal, statistics — pick the category that matches what you actually need." />
       {/* Compact horizontal row (icon + label + count inline), not the
          tall icon-on-top stack the first version used — that was three
          separate rows per card, so on mobile (necessarily 1-2 per row)

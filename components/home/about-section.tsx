@@ -23,17 +23,18 @@ export function AboutSection() {
     <section className="mb-20">
       <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
-          <SectionHeading eyebrow="Who we are" title="A gaming knowledge hub, not a marketing site" className="mb-4" />
+          <SectionHeading eyebrow="Who we are" title="We explain how the games work. That's the whole site." className="mb-4" />
 
           <p className="max-w-xl text-muted-foreground">
-            Most gaming content online falls into one of two camps: marketing dressed up as advice, or forum-grade
-            guesswork with no editorial process behind it. UU7 is our attempt at a third option — explaining how
-            card games, slots, and gaming apps actually work, so you can make your own call instead of taking an
-            ad&apos;s word for it.
+            Most gaming content online is either marketing dressed up as advice, or forum guesswork with no
+            one checking whether it's actually right. UU7 is a third option — we explain how card games, slots,
+            and gaming apps actually work, in plain language, so you can decide for yourself instead of trusting
+            whoever paid for the top result.
           </p>
           <p className="mt-4 max-w-xl text-muted-foreground">
-            Every guide is checked against how a game actually plays, not copied from another site — and where
-            we haven&apos;t been able to verify a detail about a specific platform, we say so rather than guess.
+            Every guide is written against how the game actually plays, not scraped from another site.
+            Where we can&apos;t verify something about a specific platform, we say that rather than filling the
+            gap with guesswork.
           </p>
 
           <ul className="mt-6 mb-8 flex flex-wrap gap-x-6 gap-y-3">
@@ -52,13 +53,13 @@ export function AboutSection() {
             prefetch={false}
             className="inline-flex items-center gap-1.5 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_20px_-8px_rgba(0,0,0,0.3)] transition-transform hover:-translate-y-0.5 hover:bg-brand/90"
           >
-            Learn more about us
+            How we work
             <ArrowRight className="size-4" />
           </Link>
         </div>
 
         <div>
-          <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-brand uppercase">What we cover</p>
+          <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-brand uppercase">Games and topics we cover</p>
           <ul className="space-y-1">
             {SITE_CATEGORIES.map((category) => (
               <li key={category.href}>

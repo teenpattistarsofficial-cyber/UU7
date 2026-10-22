@@ -17,9 +17,9 @@ export function HomepageFaqs({ faqs }: { faqs: { question: string; answer: strin
   return (
     <section className="mb-20">
       <SectionHeading
-        eyebrow="Straight answers"
-        title="Frequently Asked Questions"
-        description="Pulled straight from our guides — the same questions players actually ask us."
+        eyebrow="Common questions"
+        title="Things players actually ask"
+        description="Real questions from people learning these games — answered without the runaround."
       />
       <Accordion>
         {faqs.map((faq, i) => (
@@ -37,7 +37,7 @@ export function HomepageFaqs({ faqs }: { faqs: { question: string; answer: strin
           href="/faq"
           className="inline-flex items-center gap-1.5 rounded-full border border-brand/30 px-6 py-3 text-sm font-semibold text-brand transition-colors hover:bg-brand/5"
         >
-          View all FAQs
+          See all questions
           <ArrowRight className="size-4" />
         </Link>
       </div>
