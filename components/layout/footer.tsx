@@ -93,8 +93,8 @@ export function SiteFooter({ logoUrl }: { logoUrl: string }) {
               <Image src={logoUrl} alt="UU7" width={64} height={64} unoptimized className="rounded-md" />
             </Link>
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-              Researched rules, honest reviews, and straight answers on Indian card games, betting, and bonuses —
-              not marketing.
+              Game guides for Indian players who want to understand what they&apos;re playing before money is on the
+              table. Rummy, Teen Patti, Slots, Aviator, casino games — explained honestly, without the sales pitch.
             </p>
           </div>
 
@@ -174,7 +174,7 @@ export function SiteFooter({ logoUrl }: { logoUrl: string }) {
 
         <div className="mt-6 flex flex-col gap-3 border-t pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} UU7. All rights reserved.</p>
-          <p>18+ · This site is for informational purposes — please play responsibly.</p>
+          <p>18+ · This is a guide site, not a betting platform. Play within your means.</p>
         </div>
       </div>
     </footer>
