@@ -174,7 +174,7 @@ export function SiteFooter({ logoUrl }: { logoUrl: string }) {
 
         <div className="mt-6 flex flex-col gap-3 border-t pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} UU7. All rights reserved.</p>
-          <p>18+ · This is a guide site, not a betting platform. Play within your means.</p>
+          <p>18+ · This site is for informational purposes — please play responsibly.</p>
         </div>
       </div>
     </footer>
