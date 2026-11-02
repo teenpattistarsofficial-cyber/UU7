@@ -7,6 +7,7 @@ import { redirects } from "@/lib/db/schema";
 import { requireRole } from "@/lib/auth/guards";
 import { invalidateRedirectsCache } from "@/lib/redirects/cache";
 import { normalizePath, VALID_STATUS_CODES } from "@/lib/redirects/validation";
+import { healRedirectLinks } from "@/lib/seo/heal-redirect-links";
 
 export async function createRedirect(formData: FormData) {
   await requireRole("admin");
@@ -22,6 +23,13 @@ export async function createRedirect(formData: FormData) {
   const [row] = await db.insert(redirects).values({ fromPath, toPath, statusCode }).returning();
   invalidateRedirectsCache();
   revalidatePath("/admin/redirects");
+
+  // Auto-heal: rewrite any internal links pointing to fromPath → toPath so
+  // posts never silently link through a redirect. Fire-and-forget — errors
+  // are caught inside healRedirectLinks and logged, so the redirect itself
+  // always saves cleanly regardless.
+  healRedirectLinks(fromPath, toPath);
+
   return row;
 }
 

@@ -115,6 +115,22 @@ const nextConfig: NextConfig = {
         source: "/:file.(svg|jpg|jpeg|png|webp|avif|gif|ico|woff|woff2)",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      {
+        // HSTS: tell browsers to only ever connect via HTTPS for 2 years.
+        // Cloudflare passes this header through to the browser on HTTPS responses,
+        // so browsers store the rule and stop issuing plain-HTTP requests that
+        // would otherwise reach the origin unencrypted or trigger extra redirects.
+        // Also enable in the Cloudflare dashboard under SSL/TLS → Edge Certificates
+        // → HTTP Strict Transport Security for full coverage before browsers have
+        // cached this header from the origin response.
+        source: "/:path*",
+        headers: [
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains",
+          },
+        ],
+      },
     ];
   },
 };
