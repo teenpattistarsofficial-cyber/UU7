@@ -1,7 +1,17 @@
 // Single source of truth for the site's canonical origin — used for
 // metadataBase, the sitemap/robots absolute URLs, and JSON-LD blocks that
 // need a real URL rather than a relative path.
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3006";
+//
+// Force https:// for any non-localhost origin — guards against a misconfigured
+// NEXT_PUBLIC_SITE_URL using http://, which would make every canonical tag
+// and sitemap URL use HTTP and cause GSC duplicate-content issues.
+function normalizeSiteUrl(raw: string): string {
+  if (!raw.includes("localhost") && raw.startsWith("http://")) {
+    return "https://" + raw.slice(7);
+  }
+  return raw;
+}
+export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3006");
 
 // Static default logo, used until an admin sets a custom one in Settings →
 // Branding — the file still ships in /public, so the site never breaks
