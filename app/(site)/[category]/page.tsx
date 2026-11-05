@@ -108,7 +108,25 @@ export default async function CategoryOrPageRoute({
       {cards.length === 0 ? (
         <p className="text-muted-foreground">No published posts in this category yet.</p>
       ) : (
-        <CategoryGuideSearch posts={cards} />
+        <>
+          <CategoryGuideSearch posts={cards} />
+          {cards.length > 9 && (
+            <div className="mt-16 border-t pt-10">
+              <h2 className="mb-4 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+                All {category.name} guides ({cards.length})
+              </h2>
+              <ul className="columns-1 gap-x-8 sm:columns-2 lg:columns-3">
+                {cards.map((c) => (
+                  <li key={c.id} className="mb-1.5 break-inside-avoid">
+                    <a href={c.url} className="text-sm text-muted-foreground hover:text-foreground hover:underline">
+                      {c.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
