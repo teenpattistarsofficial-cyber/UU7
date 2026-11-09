@@ -109,6 +109,23 @@ const nextConfig: NextConfig = {
   // actually written — confirmed live for a cover image swapped in before
   // its file existed on production. The uploads route is the sole owner of
   // its own Cache-Control now, for both the 200 and 404 cases.
+  async redirects() {
+    return [
+      {
+        // Canonicalize www to the bare domain. Without this, Googlebot crawls
+        // https://www.uu7.io/* and sees content identical to https://uu7.io/*,
+        // producing "Alternate page with proper canonical tag" entries in GSC
+        // (the canonical tag correctly points to the non-www URL, but Google
+        // still spends crawl budget on the duplicate and may choose the wrong
+        // canonical). A 301 here consolidates link equity before the page is
+        // even rendered.
+        source: "/:path*",
+        has: [{ type: "host", value: "www.uu7.io" }],
+        destination: "https://uu7.io/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
