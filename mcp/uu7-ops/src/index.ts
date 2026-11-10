@@ -9,6 +9,7 @@ import { getSiteReportSchema, getSiteReport } from "./tools/report.js";
 import { listRedirectsSchema, listRedirects, createRedirectSchema, createRedirect, deleteRedirectSchema, deleteRedirect } from "./tools/redirects.js";
 import { updateImageAltTextSchema, updateImageAltText } from "./tools/media.js";
 import { getPostContentSchema, getPostContent } from "./tools/get-post-content.js";
+import { updateAuthorSchema, updateAuthor } from "./tools/update-author.js";
 
 const server = new McpServer({ name: "uu7-ops", version: "0.1.0" });
 
@@ -230,6 +231,26 @@ server.registerTool(
   async (args) => {
     try {
       return asToolResult(await getPostContent(args));
+    } catch (err) {
+      return asErrorResult(err);
+    }
+  },
+);
+
+server.registerTool(
+  "update_author",
+  {
+    title: "Update an author's bio and profile",
+    description:
+      "Updates an author's bio, roleTitle, expertiseTags, and socialLinks for E-E-A-T. " +
+      "Only pass fields you want to change — omitted fields are left as-is. " +
+      "Use this to expand author bios with experience, expertise, and coverage areas " +
+      "before major publishing batches or after a GSC de-indexing review.",
+    inputSchema: updateAuthorSchema,
+  },
+  async (args) => {
+    try {
+      return asToolResult(await updateAuthor(args));
     } catch (err) {
       return asErrorResult(err);
     }
