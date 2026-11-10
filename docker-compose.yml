@@ -1,16 +1,14 @@
-# First deploy on a fresh VPS:
-#   1. docker compose up -d postgres
-#   2. docker compose --profile tools run --rm migrate
-#   3. docker compose up -d app nginx   # HTTP-only nginx config, no certs yet
-#   4. docker compose --profile tools run --rm certbot certonly --webroot \
-#        -w /var/www/certbot -d uu7.io -d www.uu7.io \
-#        --email you@example.com --agree-tos --no-eff-email
-#   5. Uncomment the HTTPS server block in nginx/conf.d/default.conf, and
-#      change the port-80 block to redirect to https instead of proxying.
-#   6. docker compose exec nginx nginx -s reload
+# NOTE: The nginx service below is intentionally NOT started on this VPS.
+# aaPanel's system nginx already holds ports 80/443 and reverse-proxies to
+# the app container at 127.0.0.1:3006. Running the Docker nginx alongside it
+# fails with "address already in use" on port 80.
 #
-# Every later deploy: rebuild + `docker compose --profile tools run --rm
-# migrate` (only if a new migration was generated) + `docker compose up -d`.
+# Standard deploy commands:
+#   docker compose up -d app postgres          # start/restart app + DB only
+#   docker compose --profile tools run --rm migrate   # run DB migrations
+#
+# DO NOT run `docker compose up -d` without naming services — it will try to
+# start the nginx service and fail on port 80.
 #
 # Cert renewal after the above is just scripts/deploy/renew-cert.sh — put
 # that on the systemd timer in scripts/deploy/uu7-renew-cert.timer.
@@ -60,19 +58,6 @@ services:
     volumes:
       - uploads:/app/uploads
     # Not published to the host either — nginx is the only public ingress.
-
-  nginx:
-    image: nginx:stable-alpine
-    restart: unless-stopped
-    depends_on:
-      - app
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./nginx/conf.d:/etc/nginx/conf.d:ro
-      - certbot_webroot:/var/www/certbot
-      - certbot_certs:/etc/letsencrypt
 
   # Both below are gated behind the "tools" profile so `docker compose up`
   # never starts them — they're one-shot commands invoked explicitly

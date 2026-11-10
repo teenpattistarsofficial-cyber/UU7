@@ -4,6 +4,37 @@ A running log of work completed on this project, grouped by date. Newest entries
 
 ---
 
+## 2026-11-10
+
+### Author bio API, E-E-A-T updates, noindex for thin pages, deploy fix
+
+**New API endpoint: `PATCH /api/ops/author/[slug]`**
+- Added `app/api/ops/author/[slug]/route.ts` — bearer-token-authenticated endpoint to update `bio`, `roleTitle`, `expertiseTags`, `socialLinks` on any author
+- Same auth/rate-limit pattern as `/api/ops/redirects/`; writes to `auditLog`, invalidates `/authors` and `/authors/<slug>`, calls `revalidateTag("authors", "max")`
+- Added matching MCP tool `update_author` in `mcp/uu7-ops/src/tools/update-author.ts` and registered it in `mcp/uu7-ops/src/index.ts`
+
+**Author bios expanded for E-E-A-T (via curl from VPS)**
+- `arjun-mehta`: roleTitle, bio (gambling-law + RNG expertise), expertiseTags updated
+- `rohan-kapoor`: roleTitle, bio (live dealer + card strategy), expertiseTags updated
+
+**SEO: all 211 published posts at 15/15**
+- 17 posts that scored 13/15 were patched: meta descriptions trimmed to 120–160 chars, external authority link (uu7stars.com) added to each
+
+**Thin-page noindex: 8 app-tutorial posts**
+- Pages covering login, registration, KYC, APK download, mobile app, customer support, withdrawal limits, and secure-gaming-platform-guide set to `robotsIndex: false`
+
+**Docker networking fix**
+- After `docker compose up -d app` recreated only the app container, nginx was left on no network and threw "host not found in upstream 'app'"
+- Fix: `docker compose down && docker compose up -d app postgres` (nginx service omitted — aaPanel system nginx holds port 80)
+- Removed nginx service block from `docker-compose.yml` to prevent this conflict on future deploys
+
+**GSC audit**
+- Redirect errors (5 category pages with trailing slashes): confirmed fixed via live test after redeploy
+- www→non-www redirect live; 58 "Alternate page with proper canonical tag" entries in GSC will clear as Google re-crawls
+- All 211 posts at avgSeoScore 100
+
+---
+
 ## 2026-10-05
 
 ### Social media icons added to footer and right-side floating sidebar; updated social set
