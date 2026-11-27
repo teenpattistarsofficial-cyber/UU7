@@ -10,6 +10,7 @@ import { listRedirectsSchema, listRedirects, createRedirectSchema, createRedirec
 import { updateImageAltTextSchema, updateImageAltText } from "./tools/media.js";
 import { getPostContentSchema, getPostContent } from "./tools/get-post-content.js";
 import { updateAuthorSchema, updateAuthor } from "./tools/update-author.js";
+import { updateSeoSchema, updateSeo } from "./tools/update-seo.js";
 
 const server = new McpServer({ name: "uu7-ops", version: "0.1.0" });
 
@@ -251,6 +252,25 @@ server.registerTool(
   async (args) => {
     try {
       return asToolResult(await updateAuthor(args));
+    } catch (err) {
+      return asErrorResult(err);
+    }
+  },
+);
+
+server.registerTool(
+  "update_seo",
+  {
+    title: "Update SEO for a category or static page",
+    description:
+      "Upserts the seo_meta row for a category index page (e.g. /game-guides) or a static CMS page " +
+      "(e.g. /editorial-policy, /about-uu7). Pass only the fields you want to change. " +
+      "The layout template appends ' | UU7' automatically — do NOT include it in seoTitle.",
+    inputSchema: updateSeoSchema,
+  },
+  async (args) => {
+    try {
+      return asToolResult(await updateSeo(args));
     } catch (err) {
       return asErrorResult(err);
     }
