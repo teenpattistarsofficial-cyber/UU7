@@ -17,17 +17,17 @@ export function SiteCta() {
       <div className="overflow-hidden rounded-2xl border border-brand/25 bg-gradient-to-br from-brand/10 via-brand/[0.04] to-transparent p-8 text-center sm:p-12">
         <h2 className="font-heading text-xl font-bold sm:text-2xl">Learned the rules? Now go play.</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-          UU7GAME is where Indian players put the rules into practice — real-money Rummy, Teen Patti, Slots,
+          Starsuu7 is where Indian players put the rules into practice — real-money Rummy, Teen Patti, Slots,
           Aviator, and live casino tables.
         </p>
         <a
           href="https://uu7stars.com/"
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackCtaClick("homepage", "Visit UU7GAME")}
+          onClick={() => trackCtaClick("homepage", "Visit Starsuu7")}
           className="mt-6 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-brand-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_20px_-8px_rgba(0,0,0,0.3)] transition-transform hover:-translate-y-0.5 hover:bg-brand/90"
         >
-          Visit UU7GAME
+          Visit Starsuu7
           <ArrowUpRight className="size-4" />
         </a>
       </div>

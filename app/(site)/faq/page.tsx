@@ -8,6 +8,7 @@ import { FaqSearch } from "@/components/site/faq-search";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description: "Straight answers to the questions players actually ask us about games, betting, and bonuses.",
+  alternates: { canonical: "/faq" },
 };
 
 // This route has no params, so without `force-dynamic` Next would try to

@@ -5,7 +5,7 @@ import { getPublishedAuthors } from "@/lib/authors";
 import { AuthorAvatar } from "@/components/site/author-avatar";
 import { Breadcrumb } from "@/components/site/breadcrumb";
 
-export const metadata: Metadata = { title: "Authors" };
+export const metadata: Metadata = { title: "Authors", alternates: { canonical: "/authors" } };
 
 // This route has no params, so without `force-dynamic` Next would try to
 // statically prerender it (including at `next build` time, requiring a
