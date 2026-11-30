@@ -267,6 +267,30 @@
   }
 }
 
+/* Inline CTA button node — rendered by the ctaButton Tiptap extension
+   (lib/editor/extensions.ts). Displays a prominent download/action button
+   inside article body content. */
+[data-type="cta-button"] {
+  margin-block: 1.5rem;
+  text-align: center;
+}
+[data-type="cta-button"] a {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  background-color: var(--brand);
+  color: var(--brand-foreground);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+[data-type="cta-button"] a:hover {
+  opacity: 0.88;
+  text-decoration: none;
+}
+
 /* @tiptap/extension-placeholder sets a data-placeholder attribute but
    renders no visible text itself — this is the documented CSS it expects
    the consuming app to provide. */
