@@ -26,7 +26,7 @@ const SOCIAL_LINKS = [
     ),
   },
   {
-    href: "https://x.com/starsuu7game",
+    href: "https://x.com/uu7sports",
     label: "X (Twitter)",
     hover: "hover:border-zinc-300/60 hover:bg-zinc-300/10 hover:text-zinc-200 hover:shadow-[0_0_18px_rgba(212,212,216,0.25)]",
     icon: (

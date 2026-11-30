@@ -151,10 +151,10 @@ export function Hero() {
              the search bar and image below the fold on load. */}
           <h1 className="mb-4 text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl [@media(max-height:500px)]:mb-2 [@media(max-height:500px)]:text-2xl">
             <span className="hero-anim hero-reveal block" style={{ animationDelay: "0.3s" }}>
-              Learn the game
+              UU7 Game Guides:
             </span>
             <span className="hero-anim hero-reveal block" style={{ animationDelay: "0.45s" }}>
-              before you play for real
+              Learn Rummy, Teen Patti &amp; Aviator
             </span>
           </h1>
 

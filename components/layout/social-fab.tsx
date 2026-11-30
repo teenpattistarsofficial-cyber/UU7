@@ -16,7 +16,7 @@ const CHANNELS = [
     ),
   },
   {
-    href: "https://x.com/starsuu7game",
+    href: "https://x.com/uu7sports",
     label: "X (Twitter)",
     sub: "Follow us",
     bg: "#111111",

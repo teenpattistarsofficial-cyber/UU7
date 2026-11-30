@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const result = await getPublishedPageBySlug(SLUG);
-  if (!result) return { title: FALLBACK_TITLE, alternates: { canonical: `/${SLUG}` } };
+  if (!result) return { title: FALLBACK_TITLE, description: "Contact the UU7 team with questions about our game guides, corrections or partnerships. We reply within 1–2 working days.", alternates: { canonical: `/${SLUG}` } };
   return buildMetadata({ seo: result.seo, fallbackTitle: result.page.title, path: `/${SLUG}` });
 }
 
