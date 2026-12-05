@@ -8,6 +8,23 @@ import { DEFAULT_LOGO_URL, DEFAULT_FAVICON_URL } from "@/lib/site";
 
 const DEFAULT_MAINTENANCE_MESSAGE = "We'll be back shortly. Thanks for your patience.";
 
+// Pages permanently removed — return 410 Gone so search engines deindex
+// them quickly rather than treating them as ordinary 404s indefinitely.
+const GONE_PATHS = new Set([
+  "/betting-guides/1xbet-india-review",
+  "/betting-guides/4rabet-india-review",
+  "/betting-guides/best-cricket-betting-app-india",
+  "/betting-guides/betway-india-review",
+  "/betting-guides/cricket-betting-id-india",
+  "/betting-guides/cricket-betting-india-guide",
+  "/betting-guides/how-to-bet-on-cricket-online",
+  "/betting-guides/how-to-win-on-uu7game",
+  "/betting-guides/ipl-betting-tips",
+  "/betting-guides/parimatch-india-review",
+  "/betting-guides/sports-betting-in-india-what-is-legal-and-what-is-not-in-2026",
+  "/statistics-reports/satta-matka-online-india",
+]);
+
 function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -154,6 +171,10 @@ export async function proxy(request: NextRequest) {
         },
       );
     }
+  }
+
+  if (GONE_PATHS.has(pathname)) {
+    return new NextResponse("Gone", { status: 410 });
   }
 
   const redirect = await getRedirectFor(pathname);
