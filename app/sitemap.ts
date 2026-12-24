@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, isNull, or, ne } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { posts, categories, authors, pages, redirects } from "@/lib/db/schema";
+import { posts, categories, authors, pages, redirects, seoMeta } from "@/lib/db/schema";
 import { SITE_URL } from "@/lib/site";
+import { GONE_PATHS } from "@/lib/gone-paths";
 
 // The four pages with their own literal route file — kept live in the
 // sitemap even before an editor publishes a matching `pages` row (they
@@ -29,7 +30,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // now-404ing URL stays listed here, telling Google to crawl a dead link.
   // Categories and authors have no `status` at all, just `deletedAt`.
   const [publishedPosts, allCategories, allAuthors, publishedPages, allRedirects] = await Promise.all([
-    db.select().from(posts).where(and(eq(posts.status, "published"), isNull(posts.deletedAt))),
+    // LEFT JOIN with seo_meta so posts with robots_index=false are excluded.
+    // `or(isNull(...), ne(..., false))` keeps posts with no seo_meta row
+    // (robots_index defaults to true) and those explicitly set to true.
+    db
+      .select({ post: posts })
+      .from(posts)
+      .leftJoin(seoMeta, and(eq(seoMeta.entityId, posts.id), eq(seoMeta.entityType, "post")))
+      .where(
+        and(
+          eq(posts.status, "published"),
+          isNull(posts.deletedAt),
+          or(isNull(seoMeta.robotsIndex), ne(seoMeta.robotsIndex, false)),
+        ),
+      )
+      .then((rows) => rows.map((r) => r.post)),
     db.select().from(categories).where(isNull(categories.deletedAt)),
     db.select().from(authors).where(isNull(authors.deletedAt)),
     db.select().from(pages).where(and(eq(pages.status, "published"), isNull(pages.deletedAt))),
@@ -84,7 +99,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((p) => {
       if (!p.categoryId || !categorySlugById.has(p.categoryId)) return false;
       const path = `/${categorySlugById.get(p.categoryId!)}/${p.slug}`;
-      return !redirectedPaths.has(path);
+      return !redirectedPaths.has(path) && !GONE_PATHS.has(path);
     })
     .map((p) => ({
       url: `${SITE_URL}/${categorySlugById.get(p.categoryId!)}/${p.slug}`,
