@@ -4,6 +4,23 @@ A running log of work completed on this project, grouped by date. Newest entries
 
 ---
 
+## 2026-12-24
+
+### Sitemap cleanup: remove 410 Gone paths and noindexed posts
+
+**Extracted `GONE_PATHS` to shared module**
+- Created `lib/gone-paths.ts` — single source of truth for the 12 permanently removed URLs (betting guides + satta-matka stats report)
+- `proxy.ts` now imports from there instead of duplicating the list
+
+**Sitemap fix (`app/sitemap.ts`)**
+- Added LEFT JOIN with `seo_meta` to filter out posts where `robots_index = false`; posts with no `seo_meta` row (defaults to `true`) are kept
+- Added `GONE_PATHS` filter to post routes — the 12 410-ing pages were still published in the DB and appeared in the sitemap
+- Both filters run at request time (`force-dynamic`), so any future noindex or deletion is reflected immediately without a redeploy
+
+**Deployed** — `git pull` → `docker compose build app` → `docker compose up -d app` on VPS (commit `3049b1b`)
+
+---
+
 ## 2026-11-10
 
 ### Author bio API, E-E-A-T updates, noindex for thin pages, deploy fix
